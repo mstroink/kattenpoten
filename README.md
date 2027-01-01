@@ -67,7 +67,7 @@ Met je muntjes koop je:
 Er zijn ook veel **opdrachten** en **21 badges** om te verzamelen.
 
 ### 😺 Dit ben jij!
-Tik op je kattenkopje rechtsboven en bekijk jezelf in 3D, met je vacht en je hoedje. Draai je kat rond, laat hem huppen en wissel van vacht of hoedje.
+Tik op je kattenkopje rechtsboven en bekijk jezelf in 3D, met je vacht en je hoedje. Draai je kat rond, laat hem huppen en wissel van vacht of hoedje. Of maak je **eigen kat**: kies zelf de kleur van je vacht, buik, strepen en ogen, en een patroon (effen, strepen, sokjes of vlekken).
 
 ## Besturing
 

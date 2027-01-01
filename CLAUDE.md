@@ -57,7 +57,9 @@ Korte namen (`T`, `S`, `cat.p`). Zoek op de kopjes `/* ---------- ... ----------
 - **Kattenkruid**: `useKruid()`, `kruidTick()`, `kruidStop()`.
 - `window.kat`: debug-hooks (need, baas, coins, tick, enz.).
 
-Opslag in localStorage: `kat-munt`, `kat-spul` (gekochte spullen), `kat-vacht`, `kat-hoed`, `kat-kruid`, `kat-snoep`, `kat-combo` (record), `kat-badges`, `kat-kapot`.
+Vacht **Eigen kleur** (`id: "eigen"` in `FURS`): kleuren en patroon in `EIGEN` (localStorage `kat-eigen`), kiezen in "Dit ben jij!" (`eigenSet()`), `eigenDot()` werkt het bolletje bij.
+
+Opslag in localStorage: `kat-munt`, `kat-eigen`, `kat-spul` (gekochte spullen), `kat-vacht`, `kat-hoed`, `kat-kruid`, `kat-snoep`, `kat-combo` (record), `kat-badges`, `kat-kapot`.
 
 Valkuil: de naam `chain` is al in gebruik (de hondenketting). Kijk of een naam vrij is voordat je een nieuwe functie toevoegt.
 

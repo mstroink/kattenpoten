@@ -813,3 +813,42 @@ canvas {
 #nat.on {
   opacity: 1;
 }
+
+/* eigen kleur kiezen */
+#meEigen small {
+  display: block;
+  font-weight: 700;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+.meRow .sw {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px #0002;
+  font-size: 16px;
+}
+.meRow .sw[aria-pressed="true"] {
+  outline: 3px solid var(--ink);
+}
+.meRow .pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+.meRow .pick input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.meRow .pat {
+  width: auto;
+  padding: 0 12px;
+  font-size: 15px;
+  font-weight: 800;
+}

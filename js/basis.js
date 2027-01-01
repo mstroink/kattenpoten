@@ -165,6 +165,47 @@ const FURS = [
     f: (x, y, z) => new T.Color().setHSL((((z * 2.6 + x * 3 + rbT) % 1) + 1) % 1, 0.8, 0.6),
   },
 ];
+// eigen kleur: de kinderen kiezen zelf in "Dit ben jij!" (opgeslagen in kat-eigen)
+const EIGEN = Object.assign(
+  { vacht: "#8a6bd1", buik: "#fff3e6", streep: "#4a2f7a", ogen: "#8fd14f", patroon: "strepen" },
+  (() => {
+    try {
+      return JSON.parse(store.get("kat-eigen")) || {};
+    } catch (e) {
+      return {};
+    }
+  })(),
+);
+FURS.splice(5, 0, {
+  id: "eigen",
+  naam: "Eigen kleur",
+  dot: "",
+  base: EIGEN.vacht,
+  f: (x, y, z, s) => {
+    const E = EIGEN;
+    if (E.patroon == "sokjes") return z < 0.008 + Math.sin(x * 90) * 0.008 ? E.buik : E.vacht;
+    if (E.patroon == "vlekken") {
+      const n = Math.sin(z * 34 + s * 2) + Math.sin(x * 45 + z * 20 + s);
+      return n > 0.75 ? E.streep : z < -0.02 ? E.buik : E.vacht;
+    }
+    if (z < -0.02) return E.buik;
+    return E.patroon == "strepen" && Math.sin(z * 95 + Math.sin(x * 50)) > 0.4 ? E.streep : E.vacht;
+  },
+});
+function eigenDot() {
+  const E = EIGEN,
+    f = FURS.find((f) => f.id == "eigen");
+  f.base = E.vacht;
+  f.dot =
+    E.patroon == "strepen"
+      ? `repeating-linear-gradient(90deg,${E.vacht} 0 7px,${E.streep} 7px 12px)`
+      : E.patroon == "vlekken"
+        ? `radial-gradient(circle at 30% 35%,${E.streep} 0 22%,transparent 24%),radial-gradient(circle at 70% 70%,${E.streep} 0 18%,transparent 20%),${E.vacht}`
+        : E.patroon == "sokjes"
+          ? `linear-gradient(${E.vacht} 60%,${E.buik} 60%)`
+          : E.vacht;
+}
+eigenDot();
 const JOBS = [
   { id: "mep", t: "Mep spullen van tafel", n: 8 },
   { id: "muis", t: "Vang de opwindmuis", n: 3 },

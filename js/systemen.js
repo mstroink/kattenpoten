@@ -526,7 +526,8 @@ function drawFace(c, mir) {
     base = g.createLinearGradient(20, 30, 80, 90);
     ["#e4486a", "#ffd23f", "#7ad36b", "#4fa8e0", "#b05ad0"].forEach((c, i) => base.addColorStop(i / 4, c));
   }
-  const mz = { zwart: "#fbf8f4", siamees: "#5a4337", lapjes: "#e58a35" }[fur.id] || "#fff3e6";
+  const eig = fur.id == "eigen",
+    mz = eig ? EIGEN.buik : { zwart: "#fbf8f4", siamees: "#5a4337", lapjes: "#e58a35" }[fur.id] || "#fff3e6";
   g.fillStyle = base;
   for (const sx of [-1, 1]) {
     g.beginPath();
@@ -547,8 +548,8 @@ function drawFace(c, mir) {
   g.beginPath();
   g.ellipse(50, 58, 32, 29, 0, 0, 7);
   g.fill();
-  if (/cyper|rood|tijger/.test(fur.id)) {
-    g.fillStyle = "#00000040";
+  if (/cyper|rood|tijger/.test(fur.id) || (eig && EIGEN.patroon != "effen" && EIGEN.patroon != "sokjes")) {
+    g.fillStyle = eig ? EIGEN.streep : "#00000040";
     for (const x of [42, 50, 58]) {
       g.fillRect(x - 2, 31, 4, 11);
     }
@@ -571,7 +572,7 @@ function drawFace(c, mir) {
     g.fillRect(58, 51, 5, 2);
   } else {
     for (const sx of [-1, 1]) {
-      g.fillStyle = "#8fd14f";
+      g.fillStyle = eig ? EIGEN.ogen : "#8fd14f";
       g.beginPath();
       g.ellipse(50 + sx * 12, 55, 6.5, 7.5, 0, 0, 7);
       g.fill();

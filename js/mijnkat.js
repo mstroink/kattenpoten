@@ -141,7 +141,18 @@ const ME_LOOK = {
 };
 function meDress() {
   const f = fur,
-    L = ME_LOOK[f.id] || {},
+    E = EIGEN,
+    L =
+      f.id == "eigen"
+        ? {
+            belly: E.buik,
+            eye: E.ogen,
+            stripe: E.patroon == "strepen" && E.streep,
+            patch: E.patroon == "vlekken" && E.streep,
+            patch2: E.streep,
+            paw: E.patroon == "sokjes" && E.buik,
+          }
+        : ME_LOOK[f.id] || {},
     b = f.base;
   meM.body.color.copy(C(b));
   meM.belly.color.copy(C(L.belly || (f.id == "zwart" ? b : "#fff3e6")));
@@ -203,7 +214,41 @@ function meInfo() {
     `<button data-h="" aria-pressed="${!hoed}" title="Geen hoedje">🚫</button>` +
     hats.map((x) => `<button data-h="${x.id}" aria-pressed="${hoed == x.id}" title="${x.naam}">${x.e}</button>`).join("") +
     (hats.length ? "" : `<small>Koop hoedjes in de winkel!</small>`);
+  // eigen kleur
+  const row = (k, cols) =>
+    cols.map((c) => `<button class="sw" data-k="${k}" data-c="${c}" style="background:${c}" aria-pressed="${EIGEN[k] == c}" aria-label="${c}"></button>`).join("") +
+    `<label class="sw pick" title="Zelf kiezen" style="background:${EIGEN[k]}">🎨<input type="color" data-k="${k}" value="${EIGEN[k]}" /></label>`;
+  $("meEigen").innerHTML =
+    `<small>Vacht</small><div class="meRow">${row("vacht", ["#a2876b", "#ee9a45", "#2a2730", "#fbfbff", "#8a95a8", "#f7a8c8", "#8a6bd1", "#5ab4ff", "#7ad36b", "#ffd23f"])}</div>` +
+    `<small>Buik en sokjes</small><div class="meRow">${row("buik", ["#fff3e6", "#ffffff", "#ffd6e7", "#fff5b8", "#d8f0ff", "#2a2730"])}</div>` +
+    `<small>Strepen en vlekken</small><div class="meRow">${row("streep", ["#4a2f7a", "#1f1410", "#cb6420", "#e4486a", "#3f8a50", "#4fa8e0", "#ffffff"])}</div>` +
+    `<small>Ogen</small><div class="meRow">${row("ogen", ["#8fd14f", "#5ab4ff", "#f2b632", "#e4486a", "#b05ad0", "#ff8a3c"])}</div>` +
+    `<small>Patroon</small><div class="meRow">${["effen", "strepen", "sokjes", "vlekken"]
+      .map((p) => `<button class="pat" data-p="${p}" aria-pressed="${EIGEN.patroon == p}">${p[0].toUpperCase() + p.slice(1)}</button>`)
+      .join("")}</div>`;
 }
+/* eigen kleur aanpassen: meteen aantrekken en bewaren */
+function eigenSet(k, v) {
+  EIGEN[k] = v;
+  store.set("kat-eigen", JSON.stringify(EIGEN));
+  eigenDot();
+  fur = FURS.find((f) => f.id == "eigen");
+  store.set("kat-vacht", "eigen");
+  furBtns(); // kleurt de pootjes en het kopje opnieuw
+  meDress();
+  meInfo();
+  MEK.hop = 1;
+  SND.pat();
+}
+$("meEigen").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.p) eigenSet("patroon", b.dataset.p);
+  else eigenSet(b.dataset.k, b.dataset.c);
+});
+$("meEigen").addEventListener("change", (e) => {
+  if (e.target.type == "color") eigenSet(e.target.dataset.k, e.target.value);
+});
 function openMe() {
   if (MEK.open || kruid > 0) return;
   MEK.from = on ? "hud" : "start";
