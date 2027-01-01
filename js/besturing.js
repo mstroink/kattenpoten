@@ -42,6 +42,8 @@ function look() {
     for (const q of MOTH) if (q.g.visible && reach(q.p, q.h, 1.05, 0.5)) return { t: "mot", o: q };
     if (reach(tmp2.set(LAP.x, LAP.y, LAP.z), 0.06, 0.8, 0.6)) return { t: "laptop" };
   }
+  const toy = toyLook();
+  if (toy) return toy;
   for (const t of things)
     if (!t.gone && !t.fell) {
       const r = reach(t.p, t.h, SET.mepBereik, 0.72);
@@ -112,8 +114,10 @@ function strike(s) {
     dig();
     return;
   }
+  if (a.t == "pompom" || a.t == "veer") return toyStrike(a, fx, fz);
   if (a.t == "ding") {
     const o = a.o;
+    if (o.toy) toyHit(o);
     for (const t of things)
       if (!t.gone && (t === o || (!t.fell && t.p.distanceTo(o.p) < 0.11)))
         kick(t, fx * 1.7 - s * fz * -0.35 + rnd(-0.2, 0.2), 1.1, fz * 1.7 - s * fx * 0.35 + rnd(-0.2, 0.2));
@@ -205,6 +209,7 @@ function strike(s) {
 function jump() {
   if (!on || wc > 0) return;
   wokeUp();
+  if (hang) return hangLetGo();
   if (cat.ground || air < 0.12) {
     cat.v.y = SET.sprong * (has("veer") ? 1.18 : 1) * (kruid > 0 ? 1.35 : 1);
     cat.ground = false;

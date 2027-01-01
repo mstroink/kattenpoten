@@ -29,7 +29,7 @@ function tick(dt) {
     (need.energie <= 0 ? 0.7 : 1);
   const sn = Math.sin(cat.yaw),
     cs = Math.cos(cat.yaw),
-    k = cat.stun > 0 ? 0 : 1 - Math.exp(-dt * (cat.ground ? 12 : 5));
+    k = cat.stun > 0 ? 0 : 1 - Math.exp(-dt * (cat.ground ? 12 : flyT >= 0 ? 0.4 : 5));
   cat.v.x = lerp(cat.v.x, (mx * cs + mz * sn) * V0, k);
   cat.v.z = lerp(cat.v.z, (-mx * sn + mz * cs) * V0, k);
   climb = null;
@@ -58,7 +58,7 @@ function tick(dt) {
       noise(1500, 2, 0.07, 0.3);
     }
   }
-  move(cat, dt, cat.ground ? 0.1 : 0.26);
+  if (!hangTick(dt, mx, mz)) move(cat, dt, cat.ground ? 0.1 : 0.26);
   if (cat.ground) {
     if (cat.impact > 2.2) {
       SND.pat();
@@ -90,6 +90,7 @@ function tick(dt) {
   liefTick(dt);
   badgeTick(dt);
   meTick(dt);
+  sprinkler(dt);
   // spullen
   for (const t of things) {
     if (t.gone) continue;
@@ -132,7 +133,7 @@ function tick(dt) {
             if (!calm) shake = Math.min(1.2, shake + 0.35);
           } else SND.thud();
         } else if (t.impact > 2.4 && t.out) SND.thud();
-        const f = Math.exp(-dt * (t.k == "appel" || t.wol ? 1 : 5));
+        const f = Math.exp(-dt * (t.k == "appel" || t.wol ? 1 : t.toy ? 1.4 : 5));
         t.v.x *= f;
         t.v.z *= f;
         t.spin *= Math.exp(-dt * 9);

@@ -35,12 +35,16 @@ Dan krijg je `dist/kattenpoten.html`: alles zit erin (ook Three.js), dus het wer
 - Ga op de **laptop** zitten en typ rare mailtjes (1000 blikjes tonijn bestellen!).
 - Kruip in **dozen**: hoe kleiner de doos, hoe meer muntjes.
 - Rij mee op de **robotstofzuiger**. Die ruimt meteen je scherven op!
+- Speel met de **speeltjes bij de krabpaal**: balletjes, een speelgoedmuis, een pompommetje en een springveer (BOING!).
+- Spring vanaf de eettafel naar de **hanglamp**, hang eraan en zwaai als Tarzan.
 
 ### 🌳 In de tuin
 - Vang veldmuizen, vlinders en vogeltjes (ze ontsnappen altijd, hoor).
 - Mep naar de visjes in de vijver.
 - Sluip langs de **buurhond** en steel zijn kluif.
 - Graaf in de moestuin en plas in de bloemen.
+- **Schommel** zo hoog je kunt en spring eraf: vliegende kat! 🚀
+- Pas op voor de **tuinsproeier**... of ren er juist doorheen. 💦
 
 ### 🌙 Dag en nacht
 Elke paar minuten wordt het nacht. Dan zie je sterren en vuurvliegjes, scharrelt er een **egel** door de tuin en fladderen er **motten** rond de lamp.
@@ -60,7 +64,7 @@ Met je muntjes koop je:
 - **Nieuwe vachten**, waaronder een regenboogvacht.
 - **Upgrades**: snellere pootjes, hoger springen, stille pootjes.
 
-Er zijn ook veel **opdrachten** en **18 badges** om te verzamelen.
+Er zijn ook veel **opdrachten** en **21 badges** om te verzamelen.
 
 ### 😺 Dit ben jij!
 Tik op je kattenkopje rechtsboven en bekijk jezelf in 3D, met je vacht en je hoedje. Draai je kat rond, laat hem huppen en wissel van vacht of hoedje.

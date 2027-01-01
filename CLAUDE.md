@@ -26,6 +26,7 @@ Gewone `<script src>`-bestanden (geen modules), in deze volgorde geladen. Ze del
 - `js/pootjes.js`: pootjes met vacht, snorharen. `js/geluid.js`: `SND`.
 - `js/systemen.js`: spelstand, behoeftes, baasje, combo's, kattenkruid, badges, snoepjes, robot/buurkater/dag-nacht-logica, winkel.
 - `js/besturing.js`: wat de kat kan (`look()`, meppen), toetsenbord, touch, controller.
+- `js/speeltuin.js`: speeltjes bij de krabpaal (things met `toy:1`, pompom `POMP`, springveer `VEER`), hanglamp `LAMP` boven de eettafel, schommel `SWING` in de tuin, tuinsproeier `SPRAY` (nat = `wet`, overlay `#nat`). Hangen/schommelen: `hang` + `hangTick()` (vervangt `move()` van de kat in `tick`), springen = `hangLetGo()`; na de lancering houdt de kat vaart zolang `flyT >= 0`. Voegt zelf JOBS, BADGES, KIND en PLACE toe.
 - `js/mijnkat.js`: "Dit ben jij!": klik op het kopje in de hud (of P). Eigen scène `ME` + camera `meCam` met een 3D-kat in jouw vacht (`ME_LOOK`, `meDress()`) en hoedje (emoji-sprite). `draw()` tekent deze scène zolang `MEK.open`.
 - `js/spellus.js`: de spellus (`tick`).
 

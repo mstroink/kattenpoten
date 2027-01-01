@@ -1254,6 +1254,7 @@ function score(id, msg) {
   }
 }
 function reset() {
+  hang = null;
   done = {};
   ended = false;
   bowl = "leeg";
