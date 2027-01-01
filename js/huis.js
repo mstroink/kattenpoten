@@ -11,22 +11,34 @@ const H = 2.6,
   const k = add(
     new T.PlaneGeometry(4, 8),
     new T.MeshStandardMaterial({
+      // geblokte keukentegels met voegen, kleurverschil en een glansje
       map: tex(
-        256,
-        256,
+        512,
+        512,
         (g, w) => {
-          g.fillStyle = "#fdf4ee";
+          const s = w / 4;
+          g.fillStyle = "#b9aaa2";
           g.fillRect(0, 0, w, w);
-          g.fillStyle = "#c8434b";
-          g.fillRect(0, 0, w / 2, w / 2);
-          g.fillRect(w / 2, w / 2, w / 2, w / 2);
-          g.strokeStyle = "#00000022";
-          g.lineWidth = 4;
-          g.strokeRect(0, 0, w / 2, w / 2);
-          g.strokeRect(w / 2, w / 2, w / 2, w / 2);
+          for (let i = 0; i < 4; i++)
+            for (let j = 0; j < 4; j++) {
+              const c = tint((i + j) % 2 ? "#fdf4ee" : "#c8434b", rnd(-0.035, 0.035)),
+                x = i * s + 3,
+                y = j * s + 3,
+                q = g.createLinearGradient(x, y, x + s, y + s);
+              q.addColorStop(0, tint(c, 0.04));
+              q.addColorStop(1, tint(c, -0.03));
+              g.fillStyle = q;
+              g.fillRect(x, y, s - 6, s - 6);
+              g.fillStyle = "#ffffff30";
+              g.fillRect(x, y, s - 6, 2);
+              g.fillRect(x, y, 2, s - 6);
+              g.fillStyle = "#00000022";
+              g.fillRect(x, y + s - 8, s - 6, 2);
+            }
+          grain(g, w, w, 1800, 0.03);
         },
+        2.5,
         5,
-        10,
       ),
       roughness: 0.35,
     }),
@@ -35,31 +47,47 @@ const H = 2.6,
     0,
   );
   k.rotation.x = -Math.PI / 2;
+  // behang: zachte streepjes met visjes
   const wp = (c, d) =>
     new T.MeshStandardMaterial({
       map: tex(
-        256,
-        256,
+        512,
+        512,
         (g, w) => {
           g.fillStyle = c;
           g.fillRect(0, 0, w, w);
-          g.fillStyle = d;
-          for (let i = 0; i < 4; i++)
-            for (let j = 0; j < 4; j++) {
+          for (let x = 0; x < w; x += 64) {
+            g.fillStyle = "#ffffff10";
+            g.fillRect(x, 0, 30, w);
+            g.fillStyle = "#ffffff1c";
+            g.fillRect(x + 30, 0, 2, w);
+          }
+          for (let i = 0; i < 8; i++)
+            for (let j = 0; j < 8; j++) {
               const x = i * 64 + (j % 2 ? 32 : 0) + 16,
                 y = j * 64 + 32;
+              g.fillStyle = d;
               g.beginPath();
-              g.ellipse(x, y, 9, 5, 0, 0, 7);
+              g.ellipse(x, y, 10, 5.5, 0, 0, 7);
               g.fill();
               g.beginPath();
-              g.moveTo(x + 6, y);
-              g.lineTo(x + 16, y - 6);
-              g.lineTo(x + 16, y + 6);
+              g.moveTo(x + 7, y);
+              g.lineTo(x + 17, y - 6);
+              g.lineTo(x + 17, y + 6);
+              g.fill();
+              g.fillStyle = "#ffffff55";
+              g.beginPath();
+              g.arc(x - 5, y - 1.5, 1.6, 0, 7);
+              g.fill();
+              g.beginPath();
+              g.arc(x - 15, y - 9, 2, 0, 7);
+              g.arc(x - 19, y - 16, 1.3, 0, 7);
               g.fill();
             }
+          grain(g, w, w, 2500, 0.03);
         },
-        4,
-        2.6,
+        2,
+        1.3,
       ),
       roughness: 0.95,
     });
@@ -136,7 +164,31 @@ const NAP = { x: -4.05, z: 0.05, r: 0.55 };
           g.arc(256, 256, r, 0, 7);
           g.fill();
         });
-        grain(g, w, w, 5000, 0.08);
+        // zigzagrand en stipjes
+        g.strokeStyle = "#fbe6cf";
+        g.lineWidth = 4;
+        g.beginPath();
+        for (let i = 0; i <= 72; i++) {
+          const a = (i / 72) * Math.PI * 2,
+            r = i % 2 ? 176 : 190;
+          g.lineTo(256 + Math.cos(a) * r, 256 + Math.sin(a) * r);
+        }
+        g.stroke();
+        g.fillStyle = "#d9503f";
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * Math.PI * 2;
+          g.beginPath();
+          g.arc(256 + Math.cos(a) * 88, 256 + Math.sin(a) * 88, 7, 0, 7);
+          g.fill();
+        }
+        for (let r = 20; r < 256; r += 6) {
+          g.strokeStyle = r % 12 ? "#ffffff0c" : "#0000000e";
+          g.lineWidth = 2;
+          g.beginPath();
+          g.arc(256, 256, r, 0, 7);
+          g.stroke();
+        }
+        grain(g, w, w, 6000, 0.08);
       }),
       roughness: 1,
     }),

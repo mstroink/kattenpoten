@@ -828,6 +828,10 @@ function rival(dt, sp) {
   }
 }
 /* ---------- dag en nacht ---------- */
+const SUNSET = C("#ff8a4c"),
+  FOG_DAY = C("#cfe6f0"),
+  SUNSET_FOG = C("#f4b89a"),
+  FOG_NIGHT = C("#141b33");
 let dayT = 0.05,
   nf = 0,
   nightWas = 0;
@@ -840,16 +844,20 @@ function dayNight(dt) {
       return t * t * (3 - 2 * t);
     };
   nf = ss(0.6, 0.7, ph) * (1 - ss(0.9, 0.98, ph));
+  // zonsondergang en zonsopkomst: een roze-oranje gloed rond de overgangen
+  const sf = Math.max(Math.exp(-(((ph - 0.63) / 0.035) ** 2)), Math.exp(-(((ph - 0.935) / 0.03) ** 2)));
   const o = outNow;
   sun.intensity = (o ? 1.65 : 2.5) * (1 - 0.82 * nf);
   HEMI.intensity = 0.72 * (1 - 0.5 * nf);
   R.toneMappingExposure = (o ? 0.92 : 1.12) * (1 - 0.18 * nf);
   kl.intensity = 0.55 + nf * 1.1;
   if (kruid <= 0) {
-    sun.color.copy(LITE[2].c).lerp(MOON, nf);
+    sun.color.copy(LITE[2].c).lerp(SUNSET, sf * 0.7).lerp(MOON, nf);
     HEMI.color.copy(LITE[0].c).lerp(MOON, nf * 0.7);
   }
-  SKY.material.color.setRGB(1 - 0.85 * nf, 1 - 0.8 * nf, 1 - 0.55 * nf);
+  SKY.material.color.setRGB(1 - 0.85 * nf, (1 - 0.8 * nf) * (1 - 0.35 * sf), (1 - 0.55 * nf) * (1 - 0.5 * sf));
+  SKY.rotation.y += dt * 0.004; // wolken drijven
+  S.fog.color.copy(FOG_DAY).lerp(SUNSET_FOG, sf * 0.6).lerp(FOG_NIGHT, nf);
   starM.opacity = flyM.opacity = nf;
   stars.visible = flies.visible = nf > 0.02;
   if (nf > 0.5 && !nightWas) {

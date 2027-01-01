@@ -64,59 +64,135 @@ const onBall = (o, x, y, z, a, b, c, s) => {
     new T.MeshBasicMaterial({
       side: T.BackSide,
       toneMapped: false,
+      fog: false,
+      // lucht: verloop, zonnegloed, waas bij de horizon en dikke wolken met schaduw aan de onderkant
       map: tex(1024, 512, (g, w, h) => {
-        const s = g.createLinearGradient(0, 0, 0, h * 0.56);
-        s.addColorStop(0, "#3f9bd6");
-        s.addColorStop(0.7, "#9ad8f2");
-        s.addColorStop(1, "#ffeccb");
+        const hz = h * 0.5,
+          s = g.createLinearGradient(0, 0, 0, hz);
+        s.addColorStop(0, "#2f86c8");
+        s.addColorStop(0.55, "#6fbde8");
+        s.addColorStop(0.88, "#bfe4f4");
+        s.addColorStop(1, "#fff0d6");
         g.fillStyle = s;
         g.fillRect(0, 0, w, h);
-        for (let i = 0; i < 11; i++) {
-          const x = (i * 97 + 40) % w,
-            y = 95 + ((i * 53) % 110),
-            r = 14 + ((i * 7) % 16);
-          g.fillStyle = "#ffffffd8";
-          for (const [a, b, k] of [
-            [0, 0, 1],
-            [r * 1.2, 4, 0.8],
-            [-r * 1.2, 5, 0.75],
-            [r * 0.4, -r * 0.5, 0.85],
-            [r * 2.1, 8, 0.5],
-          ]) {
+        // zonnegloed
+        const sx = w * 0.62,
+          sy = hz * 0.62,
+          sg = g.createRadialGradient(sx, sy, 0, sx, sy, 150);
+        sg.addColorStop(0, "#fffbe8ff");
+        sg.addColorStop(0.12, "#fff6d0cc");
+        sg.addColorStop(1, "#fff6d000");
+        g.fillStyle = sg;
+        g.fillRect(sx - 150, sy - 150, 300, 300);
+        // wolken (naadloos rondom)
+        const puff = (x, y, r) =>
+          wrap(w, h, x, y, r * 1.2, (px, py) => {
+            const q = g.createRadialGradient(px - r * 0.25, py - r * 0.35, r * 0.1, px, py, r);
+            q.addColorStop(0, "#ffffff");
+            q.addColorStop(0.65, "#f4f7fb");
+            q.addColorStop(1, "#c9d8e8");
+            g.fillStyle = q;
             g.beginPath();
-            g.arc(x + a, y + b, r * k, 0, 7);
+            g.arc(px, py, r, 0, 7);
             g.fill();
-          }
+          });
+        for (let i = 0; i < 14; i++) {
+          const x = rnd(0, w),
+            y = rnd(hz * 0.35, hz * 0.82),
+            r = rnd(10, 22) * (0.6 + (y / hz) * 0.6),
+            n = 5 + ((Math.random() * 5) | 0);
+          // platte onderkant in schaduw
+          g.fillStyle = "#c9d8e8";
+          wrap(w, h, x, y, r * n, (px, py) => {
+            g.beginPath();
+            g.ellipse(px + r * n * 0.3, py + r * 0.35, r * n * 0.55, r * 0.45, 0, 0, 7);
+            g.fill();
+          });
+          for (let k = 0; k < n; k++) puff(x + k * r * 0.62, y - Math.sin((k / (n - 1)) * Math.PI) * r * 0.9 + rnd(-3, 3), r * rnd(0.75, 1.15));
         }
+        // waas bij de horizon
+        const hzG = g.createLinearGradient(0, hz * 0.8, 0, hz * 1.05);
+        hzG.addColorStop(0, "#fff0d600");
+        hzG.addColorStop(1, "#fff0d6ee");
+        g.fillStyle = hzG;
+        g.fillRect(0, hz * 0.8, w, hz * 0.25);
+        g.fillStyle = "#cfe6f0";
+        g.fillRect(0, hz * 1.05, w, h);
       }),
     }),
   );
   sky.position.set(-7, 0, -2);
   S.add(sky);
   SKY = sky;
+  S.fog = new T.Fog(C("#cfe6f0"), 22, 70); // nevel in de verte; binnen is alles dichterbij dan 22 m
   // gras
+  // gras: vlekken in verschillende tinten, sprietjes en klavertjes
   const gt = tex(
-    256,
-    256,
+    512,
+    512,
     (g, w, h) => {
       g.fillStyle = "#6cab45";
       g.fillRect(0, 0, w, h);
-      for (let i = 0; i < 2600; i++) {
-        g.fillStyle = ["#5b983a", "#7fbd52", "#69a544", "#8ac65b"][i % 4];
-        g.fillRect(rnd(0, w), rnd(0, h), 2, rnd(4, 10));
+      soft(g, w, h, 40, ["#5a9a38aa", "#86c2558a", "#4f8c33aa", "#93c9607a", "#a0a84c44"], 30, 90);
+      for (let i = 0; i < 7000; i++) {
+        const x = rnd(0, w),
+          y = rnd(0, h),
+          l = rnd(4, 11),
+          a = rnd(-0.5, 0.5);
+        g.strokeStyle = ["#4f8c33", "#7fbd52", "#64a040", "#8ac65b", "#5a9a38"][i % 5] + "cc";
+        g.lineWidth = rnd(1, 2);
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x + Math.sin(a) * l, y - Math.cos(a) * l);
+        g.stroke();
+      }
+      // klavertjes en madeliefjes
+      for (let i = 0; i < 40; i++) {
+        const x = rnd(0, w),
+          y = rnd(0, h);
+        g.fillStyle = "#4f9a3a";
+        for (let k = 0; k < 3; k++) {
+          g.beginPath();
+          g.arc(x + Math.cos(k * 2.1) * 3, y + Math.sin(k * 2.1) * 3, 2.8, 0, 7);
+          g.fill();
+        }
+      }
+      for (let i = 0; i < 14; i++) {
+        const x = rnd(0, w),
+          y = rnd(0, h);
+        g.fillStyle = "#ffffffdd";
+        for (let k = 0; k < 6; k++) {
+          g.beginPath();
+          g.arc(x + Math.cos(k * 1.05) * 2.4, y + Math.sin(k * 1.05) * 2.4, 1.5, 0, 7);
+          g.fill();
+        }
+        g.fillStyle = "#ffd23f";
+        g.beginPath();
+        g.arc(x, y, 1.4, 0, 7);
+        g.fill();
       }
     },
-    9,
-    11,
+    5,
+    7,
   );
-  const gr = add(
-    new T.PlaneGeometry(13.85, 21.2),
-    new T.MeshStandardMaterial({ map: gt, roughness: 1 }),
-    -13.12,
-    -0.004,
-    -2.5,
-    { cast: false },
-  );
+  // grote kleurvlakken over het hele veld (vertex-kleuren), zodat je de herhaling niet ziet
+  const grG = new T.PlaneGeometry(13.85, 21.2, 28, 42),
+    gc = [],
+    gp = grG.attributes.position;
+  for (let i = 0; i < gp.count; i++) {
+    const x = gp.getX(i),
+      y = gp.getY(i),
+      v =
+        0.93 +
+        Math.sin(x * 0.55 + 1.3) * Math.cos(y * 0.4) * 0.05 +
+        Math.sin(x * 1.7 - y * 1.1) * 0.025 +
+        rnd(-0.015, 0.015);
+    gc.push(v * 0.98, v, v * 0.94);
+  }
+  grG.setAttribute("color", new T.Float32BufferAttribute(gc, 3));
+  const gr = add(grG, new T.MeshStandardMaterial({ map: gt, roughness: 1, vertexColors: true }), -13.12, -0.004, -2.5, {
+    cast: false,
+  });
   gr.rotation.x = -Math.PI / 2;
   const far = add(new T.PlaneGeometry(90, 90), M("#6aa548"), -7, -0.05, 0, { cast: false });
   far.rotation.x = -Math.PI / 2;
@@ -128,17 +204,39 @@ const onBall = (o, x, y, z, a, b, c, s) => {
         256,
         256,
         (g, w) => {
+          // terrastegels met schuine randjes en spikkels
+          g.fillStyle = "#8d7768";
+          g.fillRect(0, 0, w, w);
           for (let i = 0; i < 2; i++)
             for (let j = 0; j < 2; j++) {
-              g.fillStyle = (i + j) % 2 ? "#d9c3b1" : "#cdb4a2";
-              g.fillRect(i * 128, j * 128, 128, 128);
+              const x = i * 128 + 3,
+                y = j * 128 + 3,
+                s = 122,
+                c = tint((i + j) % 2 ? "#d9c3b1" : "#cdb4a2", rnd(-0.03, 0.03));
+              g.fillStyle = c;
+              g.fillRect(x, y, s, s);
+              g.save();
+              g.beginPath();
+              g.rect(x, y, s, s);
+              g.clip();
+              for (let k = 0; k < 6; k++) {
+                const cx = x + rnd(0, s),
+                  cy = y + rnd(0, s),
+                  q = g.createRadialGradient(cx, cy, 0, cx, cy, rnd(20, 50));
+                q.addColorStop(0, k % 2 ? "#ffffff18" : "#5a463a18");
+                q.addColorStop(1, "#00000000");
+                g.fillStyle = q;
+                g.fillRect(x, y, s, s);
+              }
+              g.restore();
+              g.fillStyle = "#ffffff38";
+              g.fillRect(x, y, s, 3);
+              g.fillRect(x, y, 3, s);
+              g.fillStyle = "#5a463a40";
+              g.fillRect(x, y + s - 3, s, 3);
+              g.fillRect(x + s - 3, y, 3, s);
             }
-          grain(g, w, w, 1500, 0.12);
-          g.strokeStyle = "#8d7768";
-          g.lineWidth = 5;
-          g.strokeRect(0, 0, 128, 128);
-          g.strokeRect(128, 128, 128, 128);
-          g.strokeRect(0, 0, 256, 256);
+          grain(g, w, w, 3000, 0.1);
         },
         3.4,
         9,
@@ -157,12 +255,33 @@ const onBall = (o, x, y, z, a, b, c, s) => {
       256,
       256,
       (g, w, h) => {
+        // aarde: kluitjes met licht en schaduw, steentjes
         g.fillStyle = "#6e4630";
         g.fillRect(0, 0, w, h);
-        for (let i = 0; i < 900; i++) {
-          g.fillStyle = ["#5a3725", "#83573c", "#4c2e1f", "#946648"][i % 4];
+        soft(g, w, h, 20, ["#5a372588", "#83573c88", "#4c2e1f99"], 15, 45);
+        for (let i = 0; i < 700; i++) {
+          const x = rnd(0, w),
+            y = rnd(0, h),
+            r = rnd(1.5, 5);
+          g.fillStyle = "#3d241699";
           g.beginPath();
-          g.arc(rnd(0, w), rnd(0, h), rnd(1, 5), 0, 7);
+          g.arc(x + 1, y + 1.5, r, 0, 7);
+          g.fill();
+          g.fillStyle = ["#5a3725", "#83573c", "#6b4430", "#946648"][i % 4];
+          g.beginPath();
+          g.arc(x, y, r, 0, 7);
+          g.fill();
+          g.fillStyle = "#ffffff14";
+          g.beginPath();
+          g.arc(x - r * 0.3, y - r * 0.3, r * 0.5, 0, 7);
+          g.fill();
+        }
+        for (let i = 0; i < 25; i++) {
+          const x = rnd(0, w),
+            y = rnd(0, h);
+          g.fillStyle = ["#a59a8c", "#8c8276", "#bdb2a2"][i % 3];
+          g.beginPath();
+          g.ellipse(x, y, rnd(2, 4), rnd(1.5, 3), rnd(0, 3), 0, 7);
           g.fill();
         }
       },
@@ -200,15 +319,28 @@ const onBall = (o, x, y, z, a, b, c, s) => {
     S,
   );
   // gevel
-  const bt = tex(256, 256, (g, w, h) => {
+  // bakstenen met voegen, kleurverschil en een licht randje
+  const bt = tex(512, 512, (g, w, h) => {
       g.fillStyle = "#d8c2b2";
       g.fillRect(0, 0, w, h);
-      for (let r = 0; r < 8; r++)
-        for (let c = -1; c < 4; c++) {
-          g.fillStyle = ["#b4543f", "#a94b38", "#c0614a", "#9f4635"][(r * 3 + c * 5 + 8) % 4];
-          g.fillRect(c * 64 + (r % 2 ? 32 : 0) + 2, r * 32 + 2, 60, 28);
+      grain(g, w, h, 3000, 0.1);
+      for (let r = 0; r < 16; r++)
+        for (let c = -1; c < 8; c++) {
+          const x = c * 64 + (r % 2 ? 32 : 0) + 3,
+            y = r * 32 + 3,
+            k = tint(["#b4543f", "#a94b38", "#c0614a", "#9f4635", "#b85e3f"][(r * 3 + c * 5 + 16) % 5], rnd(-0.04, 0.04));
+          g.fillStyle = k;
+          g.fillRect(x, y, 58, 26);
+          g.fillStyle = "#ffffff22";
+          g.fillRect(x, y, 58, 2);
+          g.fillStyle = "#00000026";
+          g.fillRect(x, y + 24, 58, 2);
+          if (Math.random() < 0.3) {
+            g.fillStyle = "#00000018";
+            g.fillRect(x + rnd(5, 40), y + rnd(4, 18), rnd(6, 14), rnd(3, 6));
+          }
         }
-      grain(g, w, h, 1500, 0.08);
+      grain(g, w, h, 2500, 0.06);
     }),
     bm = (w, h) => {
       const t = bt.clone();
@@ -542,6 +674,7 @@ function koi(dt) {
 }
 /* nacht: sterren, vuurvliegjes, egel, motten */
 const starM = new T.PointsMaterial({
+    fog: false,
     color: 0xffffff,
     size: 2.2,
     sizeAttenuation: false,

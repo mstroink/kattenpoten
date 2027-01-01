@@ -254,46 +254,103 @@ const grain = (g, w, h, n, a) => {
     g.fillRect(rnd(0, w), rnd(0, h), rnd(1, 3), rnd(1, 3));
   }
 };
+// naadloze zachte vlekken (tekent rond de randen mee, zodat de texture netjes herhaalt)
+const wrap = (w, h, x, y, r, f) => {
+  for (const dx of [-w, 0, w])
+    for (const dy of [-h, 0, h]) if (x + dx > -r && x + dx < w + r && y + dy > -r && y + dy < h + r) f(x + dx, y + dy);
+};
+const soft = (g, w, h, n, cols, r0, r1) => {
+  for (let i = 0; i < n; i++) {
+    const c = cols[i % cols.length],
+      r = rnd(r0, r1);
+    wrap(w, h, rnd(0, w), rnd(0, h), r, (x, y) => {
+      const q = g.createRadialGradient(x, y, 0, x, y, r);
+      q.addColorStop(0, c);
+      q.addColorStop(1, c.slice(0, 7) + "00");
+      g.fillStyle = q;
+      g.fillRect(x - r, y - r, r * 2, r * 2);
+    });
+  }
+};
+// kleur iets lichter/donkerder maken: tint("#c98a4e", 0.1)
+const tint = (c, k) => {
+  const q = new T.Color(c);
+  q.offsetHSL(rnd(-0.008, 0.008), rnd(-0.04, 0.04), k);
+  return "#" + q.getHexString();
+};
+// houten planken met naden, nerven en knoesten
 const woodT = (a, b) =>
   tex(512, 512, (g, w, h) => {
-    const n = 6;
+    const n = 8,
+      ph = h / n;
     for (let i = 0; i < n; i++) {
-      const off = (i * 211) % w;
-      for (let k = -1; k < 2; k++) {
-        g.fillStyle = (i * 3 + k) % 2 ? a : b;
-        g.fillRect(off + k * w, (i * h) / n, w, h / n);
-        g.fillStyle = "#4a240f66";
-        g.fillRect(off + k * w, (i * h) / n, 3, h / n);
+      const y0 = i * ph,
+        joint = rnd(0.15, 0.85) * w;
+      // twee plankdelen met een eigen kleur, gescheiden door een kopse naad
+      for (const [x0, x1] of [
+        [0, joint],
+        [joint, w],
+      ]) {
+        const base = tint(i % 2 ? a : b, rnd(-0.05, 0.05)),
+          q = g.createLinearGradient(0, y0, 0, y0 + ph);
+        q.addColorStop(0, tint(base, 0.03));
+        q.addColorStop(0.5, base);
+        q.addColorStop(1, tint(base, -0.03));
+        g.fillStyle = q;
+        g.fillRect(x0, y0, x1 - x0, ph);
       }
-      for (let j = 0; j < 16; j++) {
-        g.strokeStyle = `rgba(90,40,12,${rnd(0.05, 0.2)})`;
-        g.lineWidth = rnd(0.6, 2);
-        const y = (i * h) / n + rnd(4, h / n - 4);
+      // nerven
+      for (let j = 0; j < 26; j++) {
+        g.strokeStyle = `rgba(${Math.random() < 0.7 ? "80,35,10" : "255,230,190"},${rnd(0.04, 0.16)})`;
+        g.lineWidth = rnd(0.5, 1.8);
+        const y = y0 + rnd(3, ph - 3),
+          s = rnd(-3, 3);
         g.beginPath();
         g.moveTo(0, y);
-        g.bezierCurveTo(w * 0.3, y + rnd(-5, 5), w * 0.6, y + rnd(-5, 5), w, y);
+        g.bezierCurveTo(w * 0.33, y + s, w * 0.66, y - s, w, y);
         g.stroke();
       }
+      // knoest
+      if (Math.random() < 0.45) {
+        const x = rnd(30, w - 30),
+          y = y0 + ph / 2 + rnd(-6, 6);
+        for (let r = 9; r > 1; r -= 2) {
+          g.strokeStyle = `rgba(70,30,8,${0.1 + (9 - r) * 0.04})`;
+          g.lineWidth = 1.3;
+          g.beginPath();
+          g.ellipse(x, y, r * 2.2, r * 0.8, 0, 0, 7);
+          g.stroke();
+        }
+      }
+      // naden
+      g.fillStyle = "#3d1c0a99";
+      g.fillRect(0, y0, w, 2);
+      g.fillStyle = "#ffffff18";
+      g.fillRect(0, y0 + 2, w, 1);
       g.fillStyle = "#3d1c0a88";
-      g.fillRect(0, (i * h) / n, w, 3);
+      g.fillRect(joint, y0, 2, ph);
     }
+    grain(g, w, h, 2500, 0.035);
   });
+// geweven stof: draadjes kris-kras met wat vlekjes
 const cloth = (c) => {
   const t = tex(
-    128,
-    128,
+    256,
+    256,
     (g, w, h) => {
       g.fillStyle = c;
       g.fillRect(0, 0, w, h);
+      soft(g, w, h, 14, ["#ffffff14", "#00000014"], 20, 50);
       for (let y = 0; y < h; y += 4)
         for (let x = 0; x < w; x += 4) {
-          g.fillStyle = (x + y) % 8 ? "#ffffff12" : "#00000018";
-          g.fillRect(x, y, 3, 3);
+          const up = ((x >> 2) + (y >> 2)) % 2;
+          g.fillStyle = up ? "#ffffff1c" : "#0000001c";
+          g.fillRect(x, y, up ? 4 : 2, up ? 2 : 4);
         }
-      grain(g, w, h, 300, 0.06);
+      grain(g, w, h, 900, 0.05);
     },
-    4,
-    4,
+    3,
+    3,
   );
   return new T.MeshStandardMaterial({ map: t, roughness: 1 });
 };
