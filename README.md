@@ -1,0 +1,71 @@
+# 🐾 Kattenpoten
+
+Een 3D-kattenspel waarin jij de kat bent! Je ziet alles door de ogen van een kat, met je eigen pootjes in beeld. Je woont in een huis met een grote tuin en je mag lekker stout zijn... zolang het baasje het maar niet ziet.
+
+> **Gevibecoded door een kind van 8 jaar oud.** 🧒💻
+> Alle ideeën kwamen van een kind van acht: "de kat moet honger krijgen", "er moet een kerstboom in die omvalt", "kattenkruid moet héél lang duren". Claude (een AI) schreef de code. Samen bouwden ze het spel, stap voor stap, door gewoon te vertellen wat er nog bij moest.
+
+## Spelen
+
+Open `index.html` in je browser. Meer is er niet nodig: niks installeren, geen server.
+Het werkt op de computer, op de iPad (met touch) en met een controller.
+
+Wil je het spel delen? Stuur dan de hele map mee (of een zip), niet alleen `index.html`.
+
+## Wat kun je allemaal doen?
+
+### 😼 Kattenkwaad
+- **Meppen!** Glazen, borden, vazen, eieren, kerstballen en de goudvissenkom: alles gaat kapot, met scherven, spetters en KNAL-tekst.
+- **Combo's**: hoe sneller je dingen kapot mept, hoe hoger je combo en hoe meer muntjes.
+- Duw een boek uit de boekenkast en kijk hoe ze **als dominostenen** omvallen.
+- Rol **bolletjes wol** en de **keukenrol** door het hele huis.
+- Klim in de **gordijnen** tot ze naar beneden vallen.
+- Klim in de **kerstboom**... TIMBERRR! 🎄
+- Loop over de **piano** en maak muziek.
+- Ga op de **laptop** zitten en typ rare mailtjes (1000 blikjes tonijn bestellen!).
+- Kruip in **dozen**: hoe kleiner de doos, hoe meer muntjes.
+- Rij mee op de **robotstofzuiger**. Die ruimt meteen je scherven op!
+
+### 🌳 In de tuin
+- Vang veldmuizen, vlinders en vogeltjes (ze ontsnappen altijd, hoor).
+- Mep naar de visjes in de vijver.
+- Sluip langs de **buurhond** en steel zijn kluif.
+- Graaf in de moestuin en plas in de bloemen.
+
+### 🌙 Dag en nacht
+Elke paar minuten wordt het nacht. Dan zie je sterren en vuurvliegjes, scharrelt er een **egel** door de tuin en fladderen er **motten** rond de lamp.
+
+### 🏠 Het baasje
+Het baasje komt steeds weer thuis. Lig je braaf in je mandje? Dan krijg je een aai en muntjes. Word je **betrapt** tussen de scherven? Foei! Dan ben je muntjes kwijt.
+Pas ook op voor de **dikke rode buurkater**: die sluipt door het kattenluik naar binnen en eet je brokjes op. Jaag hem weg!
+
+### 🍗 Zorg voor je kat
+Houd je balkjes vol: **honger**, **dorst**, **slaap** en **plezier**.
+
+### 🛍️ De winkel
+Met je muntjes koop je:
+- 🌿 **Kattenkruid**: alles wordt regenboog en je rent superhard.
+- 🍬 **Kattensnoepjes**: het baasje kan niet boos worden, de buurhond valt in slaap en de buurkater wordt je vriendje.
+- **Hoedjes**: kroontje, zonnebril, hoge hoed en meer. Bekijk ze in de toverspiegel!
+- **Nieuwe vachten**, waaronder een regenboogvacht.
+- **Upgrades**: snellere pootjes, hoger springen, stille pootjes.
+
+Er zijn ook veel **opdrachten** en **18 badges** om te verzamelen.
+
+## Besturing
+
+| | Toetsenbord | iPad | Controller |
+|---|---|---|---|
+| Lopen | WASD of pijltjes | joystick links | linker stick |
+| Kijken | muis | slepen | rechter stick |
+| Meppen | klik of F | mep-knop | vierkantje / R2 |
+| Springen | spatie | spring-knop | kruisje |
+| Miauwen | E | miauw-knop | driehoekje |
+| Sluipen | Shift | sluip-knop | rondje / L2 |
+| Winkel | B | winkel-knop | |
+| Kattenkruid | K | kruid-knop | L1 |
+| Snoepje | Q | snoep-knop | pijltje omhoog |
+
+## Techniek
+
+Three.js via een CDN. Geen dependencies en geen build-stap: gewone HTML, CSS en JavaScript in `index.html`, `css/` en `js/`. Alle geluiden worden in de browser zelf gemaakt. Meer uitleg over de code staat in [`CLAUDE.md`](CLAUDE.md).
