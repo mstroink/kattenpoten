@@ -7,10 +7,14 @@ Een 3D-kattenspel waarin jij de kat bent! Je ziet alles door de ogen van een kat
 
 ## Spelen
 
-Open `index.html` in je browser. Meer is er niet nodig: niks installeren, geen server.
+**▶️ [Speel online](https://mstroink.github.io/kattenpoten/)** · **⬇️ [Download het spel](https://github.com/mstroink/kattenpoten/releases/latest/download/kattenpoten.html)** (één bestand, werkt ook offline)
+
+Op de iPad: open de online versie in Safari en kies *Deel → Zet op beginscherm*.
+
+Zelf aan de code werken? Open `index.html` in je browser. Meer is er niet nodig: niks installeren, geen server.
 Het werkt op de computer, op de iPad (met touch) en met een controller.
 
-Wil je het spel delen, of op de iPad zetten? Maak dan één los bestand:
+Zelf een los bestand maken (dat doet GitHub ook automatisch bij elke push):
 
 ```sh
 python3 bundel.py

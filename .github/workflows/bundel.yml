@@ -1,0 +1,60 @@
+# Bij elke push naar main: maak de bundel (één los bestand) en zet hem klaar
+#  - als download:  releases/latest/download/kattenpoten.html
+#  - om te spelen:  GitHub Pages (Settings → Pages → Source: GitHub Actions)
+name: Bundel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: bundel
+  cancel-in-progress: true
+
+jobs:
+  bundel:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bundel maken
+        run: python3 bundel.py
+
+      - name: Release "Nieuwste versie" bijwerken
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git tag -f nieuwste
+          git push -f origin nieuwste
+          NOTES="Nieuwste versie van Kattenpoten (${GITHUB_SHA::7}). Download kattenpoten.html en open het in je browser. Werkt ook offline."
+          if gh release view nieuwste >/dev/null 2>&1; then
+            gh release edit nieuwste --notes "$NOTES"
+          else
+            gh release create nieuwste --title "Nieuwste versie" --notes "$NOTES" --latest
+          fi
+          gh release upload nieuwste dist/kattenpoten.html --clobber
+
+      - name: Klaarzetten voor GitHub Pages
+        run: |
+          mkdir -p site
+          cp dist/kattenpoten.html site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  pages:
+    needs: bundel
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

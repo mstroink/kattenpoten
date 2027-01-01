@@ -12,6 +12,8 @@ for f in js/*.js; do node --check "$f" || echo "FOUT in $f"; done
 
 Bundel: `python3 bundel.py` maakt `dist/kattenpoten.html`, één los bestand met CSS, alle js en Three.js erin (offline). Three.js wordt eenmalig gedownload naar `vendor/`. `dist/` en `vendor/` staan in `.gitignore`. Nieuw js-bestand? Gewoon een `<script src="js/...">` in `index.html` zetten, dan neemt de bundel het vanzelf mee.
 
+GitHub Actions (`.github/workflows/bundel.yml`) draait `bundel.py` bij elke push naar main, zet `kattenpoten.html` bij de release `nieuwste` (vaste link: releases/latest/download/kattenpoten.html) en publiceert het op GitHub Pages.
+
 Opmaak (optioneel, niets installeren): `npx --yes prettier@3 --print-width 120 --write "js/*.js" css/stijl.css index.html`
 
 ## Bestanden
