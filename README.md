@@ -2,8 +2,8 @@
 
 Een 3D-kattenspel waarin jij de kat bent! Je ziet alles door de ogen van een kat, met je eigen pootjes in beeld. Je woont in een huis met een grote tuin en je mag lekker stout zijn... zolang het baasje het maar niet ziet.
 
-> **Gevibecoded door een kind van 8 jaar oud.** 🧒💻
-> Alle ideeën kwamen van een kind van acht: "de kat moet honger krijgen", "er moet een kerstboom in die omvalt", "kattenkruid moet héél lang duren". Claude (een AI) schreef de code. Samen bouwden ze het spel, stap voor stap, door gewoon te vertellen wat er nog bij moest.
+> **Gevibecoded door mijn dochter van 8.** 👧💻
+> Alle ideeën kwamen van haar: "de kat moet honger krijgen", "er moet een kerstboom in die omvalt", "kattenkruid moet héél lang duren". Claude (een AI) schreef de code. Samen bouwden ze het spel, stap voor stap, door gewoon te vertellen wat er nog bij moest.
 
 ## Spelen
 
