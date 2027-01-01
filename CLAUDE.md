@@ -3,7 +3,7 @@
 3D first-person kattenspel voor kinderen. Je bent een kat in een huis met tuin. Three.js r128 via een CDN, verder **geen dependencies en geen build-stap**: open `index.html` in de browser (werkt ook via file://). Geen npm-packages in het project; Prettier alleen eenmalig via `npx` als het nodig is. Het moet goed werken op een **iPad** (touch), met toetsenbord en muis, en met een controller.
 
 - De gebruiker test zelf: na wijzigingen is een snelle syntaxcheck genoeg, geen headless browsertests.
-- De allereerste versie (van vóór behoeftes, baasje en winkel) staat in git: `git show 53fdc20:index-v1-backup.html`.
+- De allereerste versie (van vóór behoeftes, baasje en winkel) staat in git: `git show b514f45:index-v1-backup.html`.
 
 Syntaxcheck:
 ```sh
