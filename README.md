@@ -10,7 +10,13 @@ Een 3D-kattenspel waarin jij de kat bent! Je ziet alles door de ogen van een kat
 Open `index.html` in je browser. Meer is er niet nodig: niks installeren, geen server.
 Het werkt op de computer, op de iPad (met touch) en met een controller.
 
-Wil je het spel delen? Stuur dan de hele map mee (of een zip), niet alleen `index.html`.
+Wil je het spel delen, of op de iPad zetten? Maak dan één los bestand:
+
+```sh
+python3 bundel.py
+```
+
+Dan krijg je `dist/kattenpoten.html`: alles zit erin (ook Three.js), dus het werkt ook **offline**. Dat ene bestand kun je mailen, AirDroppen of in Bestanden op de iPad zetten.
 
 ## Wat kun je allemaal doen?
 
