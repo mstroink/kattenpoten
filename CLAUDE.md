@@ -1,17 +1,31 @@
 # Kattenpoten
 
-3D first-person kattenspel voor kinderen. Je bent een kat in een huis met tuin. Alles staat in één bestand: `index.html`, met Three.js r128 via een CDN. Er is geen build-stap: open het bestand in de browser. Het moet goed werken op een **iPad** (touch), met toetsenbord en muis, en met een controller.
+3D first-person kattenspel voor kinderen. Je bent een kat in een huis met tuin. Three.js r128 via een CDN, verder **geen dependencies en geen build-stap**: open `index.html` in de browser (werkt ook via file://). Geen npm-packages in het project; Prettier alleen eenmalig via `npx` als het nodig is. Het moet goed werken op een **iPad** (touch), met toetsenbord en muis, en met een controller.
 
 - De gebruiker test zelf: na wijzigingen is een snelle syntaxcheck genoeg, geen headless browsertests.
 - `index-v1-backup.html` = de allereerste versie, van vóór behoeftes, baasje en winkel.
 
 Syntaxcheck:
 ```sh
-python3 -c "import re;h=open('index.html').read();open('/tmp/g.js','w').write(re.findall(r'<script>(.*?)</script>',h,re.S)[0])" && node --check /tmp/g.js
+for f in js/*.js; do node --check "$f" || echo "FOUT in $f"; done
 ```
 
-## Opbouw van `index.html`
-De code is compact geschreven (lange regels, korte namen). Zoek op de kopjes `/* ---------- ... ---------- */`.
+Opmaak (optioneel, niets installeren): `npx --yes prettier@3 --print-width 120 --write "js/*.js" css/stijl.css index.html`
+
+## Bestanden
+Gewone `<script src>`-bestanden (geen modules), in deze volgorde geladen. Ze delen één globale scope, dus de volgorde telt en namen moeten overal uniek zijn.
+- `index.html`: alleen de schermen, hud en knoppen. `css/stijl.css`: alle opmaak.
+- `js/basis.js`: `SET`, `SHOP`, `HATS`, `FURS`, `JOBS`, 3D-basis (renderer, scène, licht), `block()`/`solid()`.
+- `js/huis.js`: het huis en alle meubels, laptop, piano, robotstofzuiger, buurkater-model, toverspiegel, botsingen.
+- `js/spullen.js`: `KIND`/`PLACE`/`BOOKS`, `spawn()`, kerstboom, opwindmuis.
+- `js/tuin.js`: tuin, vijver, nachtdieren, vogels, veldmuizen, buurhond, graven.
+- `js/pootjes.js`: pootjes met vacht, snorharen. `js/geluid.js`: `SND`.
+- `js/systemen.js`: spelstand, behoeftes, baasje, combo's, kattenkruid, badges, snoepjes, robot/buurkater/dag-nacht-logica, winkel.
+- `js/besturing.js`: wat de kat kan (`look()`, meppen), toetsenbord, touch, controller.
+- `js/spellus.js`: de spellus (`tick`).
+
+## Opbouw van de code
+Korte namen (`T`, `S`, `cat.p`). Zoek op de kopjes `/* ---------- ... ---------- */` of met grep over `js/`.
 
 - **`SET`** (bovenaan): alle instelbare waarden: snelheid, sprong, `baasje` (s tot het baasje thuiskomt), `kruidTijd`, en hoe snel de behoeftes leeglopen (`honger`, `dorst`, `slaap`, `plezier` in seconden).
 - **`SHOP`**: winkelspullen. `stack:1` = verbruiksartikel (kattenkruid). **`FURS`**: vachten; die met `prijs` moeten gekocht worden.
