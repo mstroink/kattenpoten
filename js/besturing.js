@@ -261,10 +261,11 @@ const how = (t) => {
   hud.classList.toggle("touch", t);
   $("how").textContent = t
     ? "Links slepen om te lopen, rechts slepen om te kijken. Tik op de knoppen om te meppen, springen, miauwen en sluipen."
-    : "Lopen: WASD of pijltjes. Kijken: muis. Meppen: klik of F. Springen: spatie. Miauwen: E. Sluipen: Shift. Winkel: B. Kattenkruid: K. Snoepje: Q.";
+    : "Lopen: WASD of pijltjes. Kijken: muis. Meppen: klik of F. Springen: spatie. Miauwen: E. Sluipen: Shift. Winkel: B. Jezelf bekijken: P. Kattenkruid: K. Snoepje: Q.";
 };
 how(matchMedia("(pointer:coarse)").matches || navigator.maxTouchPoints > 1);
 addEventListener("keydown", (e) => {
+  if (MEK.open && (e.code == "Escape" || e.code == "KeyP")) return closeMe();
   if (!on) return;
   if (CODES.includes(e.code)) e.preventDefault();
   if (e.repeat) return;
@@ -273,6 +274,7 @@ addEventListener("keydown", (e) => {
   if (e.code == "KeyF" || (e.code == "Enter" && e.target == document.body)) swipe();
   if (e.code == "KeyE" || e.code == "KeyM") meow();
   if (e.code == "KeyB") openShop();
+  if (e.code == "KeyP") openMe();
   if (e.code == "KeyK") useKruid();
   if (e.code == "KeyQ") useSnoep();
 });

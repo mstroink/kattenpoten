@@ -62,6 +62,9 @@ Met je muntjes koop je:
 
 Er zijn ook veel **opdrachten** en **18 badges** om te verzamelen.
 
+### 😺 Dit ben jij!
+Tik op je kattenkopje rechtsboven en bekijk jezelf in 3D, met je vacht en je hoedje. Draai je kat rond, laat hem huppen en wissel van vacht of hoedje.
+
 ## Besturing
 
 | | Toetsenbord | iPad | Controller |
@@ -73,6 +76,7 @@ Er zijn ook veel **opdrachten** en **18 badges** om te verzamelen.
 | Miauwen | E | miauw-knop | driehoekje |
 | Sluipen | Shift | sluip-knop | rondje / L2 |
 | Winkel | B | winkel-knop | |
+| Jezelf bekijken | P | tik op je kopje | |
 | Kattenkruid | K | kruid-knop | L1 |
 | Snoepje | Q | snoep-knop | pijltje omhoog |
 

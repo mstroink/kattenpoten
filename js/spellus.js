@@ -89,6 +89,7 @@ function tick(dt) {
   night(dt);
   liefTick(dt);
   badgeTick(dt);
+  meTick(dt);
   // spullen
   for (const t of things) {
     if (t.gone) continue;
@@ -466,6 +467,10 @@ function frame(t) {
 }
 function draw() {
   R.clear();
+  if (MEK.open) {
+    R.toneMappingExposure = 1.05; // de studio is altijd licht, ook 's nachts
+    return R.render(ME, meCam);
+  }
   R.render(S, cam);
   R.clearDepth();
   R.render(PS, pcam);

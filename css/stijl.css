@@ -453,6 +453,8 @@ canvas {
   font-weight: 800;
 }
 #face {
+  pointer-events: auto;
+  cursor: pointer;
   display: block;
   width: 56px;
   height: 56px;
@@ -711,4 +713,82 @@ canvas {
 }
 #hud:not(.touch) .t {
   display: none;
+}
+
+/* Mijn kat */
+#me {
+  background: transparent;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+#me h1 {
+  position: absolute;
+  top: clamp(14px, 4vh, 40px);
+  left: 0;
+  right: 0;
+}
+#me .meTip {
+  position: absolute;
+  top: calc(clamp(14px, 4vh, 40px) + clamp(48px, 11vw, 92px));
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+  opacity: 0.7;
+}
+#me .card {
+  width: min(360px, 100%);
+  margin: 0;
+  text-align: left;
+}
+@media (max-aspect-ratio: 10/11) {
+  #me {
+    align-items: center;
+  }
+}
+#meStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#meStats div {
+  background: #f1edf4;
+  border-radius: 14px;
+  padding: 6px 10px;
+}
+#meStats b {
+  display: block;
+  font-size: 18px;
+}
+#meStats small {
+  opacity: 0.7;
+}
+.meRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 4px 0 6px;
+}
+.meRow button {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #f1edf4;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.meRow button[aria-pressed="true"] {
+  outline: 3px solid var(--ink);
+  background: #fff;
+}
+.meRow .d {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: block;
 }
