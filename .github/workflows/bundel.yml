@@ -41,6 +41,7 @@ jobs:
         run: |
           mkdir -p site
           cp dist/kattenpoten.html site/index.html
+          cp dist/version.json site/version.json
 
       - uses: actions/upload-pages-artifact@v3
         with:

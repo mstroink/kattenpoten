@@ -14,6 +14,8 @@ Bundel: `python3 bundel.py` maakt `dist/kattenpoten.html`, één los bestand met
 
 GitHub Actions (`.github/workflows/bundel.yml`) draait `bundel.py` bij elke push naar main, zet `kattenpoten.html` bij de release `nieuwste` (vaste link: releases/latest/download/kattenpoten.html) en publiceert het op GitHub Pages.
 
+Nieuwste versie op de iPad: `bundel.py` zet `KAT_VERSIE` in de pagina en schrijft `version.json`; `js/versie.js` vergelijkt die bij openen/terugkomen en herlaadt (niet midden in een potje). Lokaal (file://) doet het niets.
+
 Opmaak (optioneel, niets installeren): `npx --yes prettier@3 --print-width 120 --write "js/*.js" css/stijl.css index.html`
 
 ## Bestanden
